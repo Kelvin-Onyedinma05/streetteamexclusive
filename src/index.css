@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #09090b;
+  --color-charcoal: #121216;
+  --color-line: #24242c;
+  --color-cobalt: #0ea5e9;
+  --color-royal: #2563eb;
+  --color-gold: #f59e0b;
+
+  --font-display: "Oswald", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: #e4e4e7;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(14, 165, 233, 0.35);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(14, 165, 233, 0.65);
+    outline-offset: 2px;
+  }
+}
+
+.page-enter {
+  animation: ste-page-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ste-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-rise {
+  animation: ste-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-rise-1 {
+  animation-delay: 60ms;
+}
+
+.hero-rise-2 {
+  animation-delay: 120ms;
+}
+
+.hero-rise-3 {
+  animation-delay: 180ms;
+}
+
+.hero-rise-4 {
+  animation-delay: 240ms;
+}
+
+@keyframes ste-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.marquee-track {
+  animation: ste-marquee 34s linear infinite;
+}
+
+@keyframes ste-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .marquee-track,
+  .page-enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

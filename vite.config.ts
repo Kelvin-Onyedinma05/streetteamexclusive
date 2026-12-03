@@ -1,0 +1,18 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  server: {
+    host: "0.0.0.0",
+    port: 3007,
+    strictPort: true,
+    allowedHosts: [".agent37.app", ".style.dev"],
+  },
+  preview: {
+    host: "0.0.0.0",
+    port: 3007,
+    allowedHosts: [".agent37.app", ".style.dev"],
+  },
+});
